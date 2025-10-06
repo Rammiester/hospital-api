@@ -1,0 +1,26 @@
+===============================================
+✅ APPOINTMENT CONFIRMED
+===============================================
+
+Dear <%= @patient.first_name %> <%= @patient.last_name %>,
+
+Great news! Your appointment has been CONFIRMED.
+
+APPOINTMENT DETAILS
+-------------------
+🏥 Hospital: <%= @hospital.name %>
+📍 Address: <%= @hospital.address %>
+👨‍⚕️ Doctor: Dr. <%= @doctor.first_name %> <%= @doctor.last_name %>
+📅 Date & Time: <%= @appointment.appointment_date.strftime("%B %d, %Y at %I:%M %p") %>
+
+⚠️ IMPORTANT REMINDER
+Please arrive 10 minutes early for check-in and registration.
+
+If you need to reschedule or cancel this appointment, please contact the hospital as soon as possible.
+
+Best regards,
+Hospital Management Team
+
+---
+This is an automated email. Please do not reply.
+© <%= Time.current.year %> Hospital Management System

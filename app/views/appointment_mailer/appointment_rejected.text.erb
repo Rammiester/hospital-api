@@ -1,0 +1,27 @@
+===============================================
+❌ APPOINTMENT REJECTED
+===============================================
+
+Dear <%= @patient.first_name %> <%= @patient.last_name %>,
+
+We regret to inform you that your appointment request has been REJECTED.
+
+APPOINTMENT DETAILS
+-------------------
+🏥 Hospital: <%= @hospital.name %>
+📍 Address: <%= @hospital.address %>
+👨‍⚕️ Doctor: Dr. <%= @doctor.first_name %> <%= @doctor.last_name %>
+📅 Requested Date & Time: <%= @appointment.appointment_date.strftime("%B %d, %Y at %I:%M %p") %>
+
+NEXT STEPS
+----------
+📞 Please contact the hospital directly to schedule a new appointment at a different time that works for both you and the doctor.
+
+We apologize for any inconvenience this may cause. Our staff is ready to help you find an alternative appointment time.
+
+Best regards,
+Hospital Management Team
+
+---
+This is an automated email. Please do not reply.
+© <%= Time.current.year %> Hospital Management System

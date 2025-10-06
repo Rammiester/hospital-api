@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+    <style>
+      body { 
+        font-family: Arial, sans-serif; 
+        line-height: 1.6; 
+        color: #333; 
+        margin: 0;
+        padding: 0;
+        background-color: #f3f4f6;
+      }
+      .container { 
+        max-width: 600px; 
+        margin: 40px auto; 
+        background: #ffffff;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .header { 
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white; 
+        padding: 40px 30px; 
+        text-align: center; 
+      }
+      .header h1 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 600;
+      }
+      .content { 
+        padding: 40px 30px; 
+      }
+      .details { 
+        background-color: #f0fdf4; 
+        padding: 25px; 
+        margin: 25px 0; 
+        border-left: 4px solid #10b981; 
+        border-radius: 4px; 
+      }
+      .details h2 {
+        margin-top: 0;
+        color: #059669;
+        font-size: 18px;
+      }
+      .detail-row {
+        margin: 12px 0;
+        font-size: 15px;
+      }
+      .detail-row strong {
+        color: #047857;
+        display: inline-block;
+        min-width: 120px;
+      }
+      .highlight {
+        background-color: #d1fae5;
+        padding: 2px 6px;
+        border-radius: 3px;
+        color: #065f46;
+        font-weight: 600;
+      }
+      .footer { 
+        background-color: #f9fafb;
+        text-align: center; 
+        padding: 25px; 
+        color: #6b7280; 
+        font-size: 12px;
+        border-top: 1px solid #e5e7eb;
+      }
+      .button {
+        display: inline-block;
+        background-color: #10b981;
+        color: white;
+        padding: 12px 24px;
+        text-decoration: none;
+        border-radius: 6px;
+        margin: 20px 0;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>✅ Appointment Confirmed</h1>
+      </div>
+      
+      <div class="content">
+        <p style="font-size: 16px;">Dear <strong><%= @patient.first_name %> <%= @patient.last_name %></strong>,</p>
+        
+        <p style="font-size: 15px;">Great news! Your appointment has been <span class="highlight">CONFIRMED</span>.</p>
+        
+        <div class="details">
+          <h2>📋 Appointment Details</h2>
+          
+          <div class="detail-row">
+            <strong>🏥 Hospital:</strong> <%= @hospital.name %>
+          </div>
+          
+          <div class="detail-row">
+            <strong>📍 Address:</strong> <%= @hospital.address %>
+          </div>
+          
+          <div class="detail-row">
+            <strong>👨‍⚕️ Doctor:</strong> Dr. <%= @doctor.first_name %> <%= @doctor.last_name %>
+          </div>
+          
+          <div class="detail-row">
+            <strong>📅 Date & Time:</strong> 
+            <span style="color: #059669; font-weight: 600;">
+              <%= @appointment.appointment_date.strftime("%B %d, %Y at %I:%M %p") %>
+            </span>
+          </div>
+        </div>
+        
+        <div style="background-color: #fef3c7; border-left: 4px solid #f59e0b; padding: 15px; border-radius: 4px; margin: 20px 0;">
+          <p style="margin: 0; color: #92400e;">
+            <strong>⚠️ Important Reminder:</strong> Please arrive <strong>10 minutes early</strong> for check-in and registration.
+          </p>
+        </div>
+        
+        <p style="font-size: 14px; color: #4b5563;">
+          If you need to reschedule or cancel this appointment, please contact the hospital as soon as possible.
+        </p>
+        
+        <p style="margin-top: 30px; font-size: 15px;">
+          Best regards,<br>
+          <strong>Hospital Management Team</strong>
+        </p>
+      </div>
+      
+      <div class="footer">
+        <p style="margin: 5px 0;">This is an automated email. Please do not reply to this message.</p>
+        <p style="margin: 5px 0;">&copy; <%= Time.current.year %> Hospital Management System. All rights reserved.</p>
+      </div>
+    </div>
+  </body>
+</html>
